@@ -1,26 +1,22 @@
 import React from "react";
 import "./PersonCard.css";
  
-
 function PersonCard({ person }) {
-  const { fullName, bio, src, profession } = person;
+  const { fullName, bio, imgSrc, profession } = person;
  
   return (
-    <article className="card">
-      
+    <article className="card" aria-label={`Profile card for ${fullName}`}>
+      <div
+        className="card__bg-image"
+        style={{ "--card-img": `url(${imgSrc})` }}
+      />
+      <div className="card__aura" />
+      <div className="card__shimmer" aria-hidden="true" />
  
-      {/* Text */}
       <div className="card__body">
-        
         <span className="card__profession">{profession}</span>
- 
-       
         <h2 className="card__name">{fullName}</h2>
- 
-        {/* Divider */}
         <div className="card__divider" />
- 
-        {/* Bio */}
         <p className="card__bio">{bio}</p>
       </div>
     </article>
