@@ -1,38 +1,160 @@
-.App {
-  text-align: center;
-}
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap");
+ 
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+:root {
+  --clr-bg: #8890b0;
+  --clr-surface: #161616;
+  --clr-border: #2a2a2a;
+  --clr-accent: #f4f4f4;
+  --clr-accent-dim: #9ba3c4 ;
+  --clr-text-primary: #f0f4ff;
+  --clr-text-secondary: #eaeaea;
+ 
+  --font-display: "Playfair Display", italic, serif;
+  --font-body: "DM Sans", sans-serif;
+ 
+  --radius-card: 18px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
+ 
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
+ 
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+ 
 
-.App-header {
-  background-color: #282c34;
+.app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 60px 20px 40px;
+  gap: 40px;
+}
+ 
+
+.app__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+ 
+.app__label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+  background: var(--clr-accent-dim);
+  padding: 4px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(232, 168, 56, 0.3);
+}
+ 
+.app__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--clr-text-primary);
+}
+ 
+.app__subtitle {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--clr-text-secondary);
+  max-width: 400px;
+  line-height: 1.6;
+}
+ 
+
+.app__toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border: 1.5px solid var(--clr-border);
+  border-radius: 100px;
+  background: var(--clr-surface);
+  color: var(--clr-text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.01em;
+}
+ 
+.app__toggle-btn:hover {
+  border-color: var(--clr-accent);
+  background: var(--clr-accent-dim);
+  color: var(--clr-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px #9ba3c4;
+}
+ 
+
+.app__toggle-btn--active {
+  border-color: var(--clr-accent);
+  background: var(--clr-accent-dim);
+  color: var(--clr-accent);
+}
+ 
+.btn__icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+ 
+
+
+ 
+
+ 
+
+.app__footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--clr-border);
+  width: 100%;
+  max-width: 480px;
+}
+ 
+.timer {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--clr-text-secondary);
 }
 
-.App-link {
-  color: #61dafb;
-}
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+ 
+
+ 
+.timer__value {
+  font-weight: 600;
+  color: var(--clr-accent);
+  font-size: 0.88rem;
+  min-width: 28px;
+  text-align: center;
+}
+ 
+.timer__label {
+  letter-spacing: 0.05em;
 }
